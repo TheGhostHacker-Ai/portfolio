@@ -50,6 +50,7 @@ if ('IntersectionObserver' in window && sections.length > 0) {
 // ============================================================
 const typingElement = document.getElementById('typing-text');
 const phrases = [
+  'Google Student Ambassador 2026 (Google Gemini)',
   'Cybersecurity, AI & IT Support | BTech CSE',
   'Chief Architect @ e-Nyayalaya (SIH 2026)',
   'Digital Forensics & Endpoint Security',
@@ -288,13 +289,14 @@ const terminalForm = document.getElementById('terminal-form');
 const termChips = document.querySelectorAll('.term-chip');
 
 const COMMANDS = {
-  whoami: '<p class="term-res"><strong>Narendra Kumar</strong> &bull; B.Tech CSE (CGPA: 8.04/10) at SVNIET, AKTU &bull; Cybersecurity &amp; AI Specialist &bull; Barabanki, UP</p>',
+  whoami: '<p class="term-res"><strong>Narendra Kumar</strong> &bull; B.Tech CSE (CGPA: 8.04/10) at SVNIET, AKTU &bull; <strong>Google Student Ambassador 2026 (Google Gemini)</strong> &bull; SIH 2026 Team Lead &amp; Chief Architect &bull; Barabanki, UP</p>',
+  gsa: '<p class="term-res"><strong>Google Student Ambassador Program (GSA 2026)</strong> &bull; Selected by Google &amp; The Gemini Program Team to represent Google Gemini on campus. Driving AI initiatives, student developer workshops, and campus hackathons.</p>',
   flagship: '<p class="term-res"><strong>e-Nyayalaya (SIH 2026 Flagship)</strong> &bull; Role: Team Lead &amp; Chief Architect &bull; Tech: React 19, Supabase RLS, SHA-256 Recursive Chaining, Google Gemini Vision &bull; Status: Live at e-nyayalaya.netlify.app</p>',
   skills: '<p class="term-res"><strong>Cybersecurity:</strong> Kali Linux, NetHunter, Forensics, Wireshark, Nmap, Cryptography<br><strong>IT Support:</strong> PC Hardware Assembly, Dual-Boot, Network Troubleshooting<br><strong>Development:</strong> Python, C, React 19, JavaScript, PostgreSQL / RLS, GenAI &amp; Gemini API</p>',
-  certs: '<p class="term-res"><strong>1.</strong> Innovation Ambassador (MoE &amp; AICTE, 2025-26)<br><strong>2.</strong> Network Security Engineer &amp; Endpoint Analyst (Skill India / NASSCOM)<br><strong>3.</strong> Digital Forensics &amp; Ethical Hacking (ICC / EC-Council)</p>',
+  certs: '<p class="term-res"><strong>1.</strong> Google Student Ambassador (GSA 2026 &bull; Google Gemini)<br><strong>2.</strong> Innovation Ambassador (MoE &amp; AICTE, 2025-26)<br><strong>3.</strong> Network Security Engineer &amp; Endpoint Analyst (Skill India / NASSCOM)<br><strong>4.</strong> Digital Forensics &amp; Ethical Hacking (ICC / EC-Council)</p>',
   projects: '<p class="term-res">1. e-Nyayalaya (SIH 2026 Flagship)<br>2. Maa Gayatri Bal Vidya Mandir (Live Client Portal)<br>3. Website Vulnerability Scanner (Python)<br>4. SehatSaathi (SIH AI Healthcare)<br>5. RudraX (AI Voice Assistant)</p>',
   contact: '<p class="term-res">Email: narendrakumarvk2017@gmail.com<br>LinkedIn: linkedin.com/in/narendra-kumar-083ba8314<br>GitHub: github.com/TheGhostHacker-Ai</p>',
-  help: '<p class="term-res">Available commands: <span class="term-accent">whoami</span>, <span class="term-accent">flagship</span>, <span class="term-accent">skills</span>, <span class="term-accent">certs</span>, <span class="term-accent">projects</span>, <span class="term-accent">contact</span>, <span class="term-accent">clear</span></p>'
+  help: '<p class="term-res">Available commands: <span class="term-accent">gsa</span>, <span class="term-accent">whoami</span>, <span class="term-accent">flagship</span>, <span class="term-accent">skills</span>, <span class="term-accent">certs</span>, <span class="term-accent">projects</span>, <span class="term-accent">contact</span>, <span class="term-accent">clear</span></p>'
 };
 
 function executeCommand(rawCmd) {
