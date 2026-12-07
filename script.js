@@ -407,3 +407,76 @@ document.querySelectorAll('.copy-email-btn').forEach((btn) => {
     }
   });
 });
+
+// ============================================================
+// TRANSPARENT BACKGROUND VIDEO CLIP SEQUENCER
+// ============================================================
+(function initBgVideoClips() {
+  const videoA = document.getElementById('bg-video-a');
+  const videoB = document.getElementById('bg-video-b');
+  if (!videoA || !videoB) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const CLIPS = [
+    { src: 'video/cybersecurity_in_the_digital_age__protecting_ourse.mp4', start: 2, duration: 7500 },
+    { src: 'video/WhatsApp Video 2026-12-07 at 7.56.01 PM.mp4', start: 1, duration: 7500 },
+    { src: 'video/WhatsApp Video 2026-12-07 at 7.56.02 PM.mp4', start: 2, duration: 7500 },
+    { src: 'video/cybersecurity_in_the_digital_age__protecting_ourse.mp4', start: 28, duration: 7500 }
+  ];
+
+  let clipIdx = 0;
+  let activeEl = videoA;
+  let standbyEl = videoB;
+  let timer = null;
+
+  function loadAndPlay(el, clip, onReady) {
+    el.muted = true;
+    el.playsInline = true;
+    const targetSrc = encodeURI(clip.src);
+    const needsLoad = !el.currentSrc || !el.currentSrc.endsWith(targetSrc);
+
+    const startPlayback = () => {
+      try { el.currentTime = clip.start; } catch (_) {}
+      const p = el.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+      if (onReady) onReady();
+    };
+
+    if (needsLoad) {
+      el.src = targetSrc;
+      el.addEventListener('loadedmetadata', startPlayback, { once: true });
+      el.load();
+    } else {
+      startPlayback();
+    }
+  }
+
+  function advanceClip() {
+    clipIdx = (clipIdx + 1) % CLIPS.length;
+    const nextClip = CLIPS[clipIdx];
+
+    loadAndPlay(standbyEl, nextClip, () => {
+      standbyEl.classList.add('is-active');
+      activeEl.classList.remove('is-active');
+      const prev = activeEl;
+      activeEl = standbyEl;
+      standbyEl = prev;
+      setTimeout(() => { if (!prev.classList.contains('is-active')) prev.pause(); }, 1500);
+    });
+
+    timer = setTimeout(advanceClip, nextClip.duration);
+  }
+
+  loadAndPlay(activeEl, CLIPS[0]);
+  timer = setTimeout(advanceClip, CLIPS[0].duration);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearTimeout(timer);
+      activeEl.pause();
+    } else {
+      activeEl.play().catch(() => {});
+      timer = setTimeout(advanceClip, CLIPS[clipIdx].duration);
+    }
+  });
+})();
