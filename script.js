@@ -295,7 +295,7 @@ const COMMANDS = {
   skills: '<p class="term-res"><strong>Cybersecurity:</strong> Kali Linux, NetHunter, Forensics, Wireshark, Nmap, Cryptography<br><strong>IT Support:</strong> PC Hardware Assembly, Dual-Boot, Network Troubleshooting<br><strong>Development:</strong> Python, C, React 19, JavaScript, PostgreSQL / RLS, GenAI &amp; Gemini API</p>',
   certs: '<p class="term-res"><strong>1.</strong> Google Student Ambassador (GSA 2026 &bull; Google Gemini)<br><strong>2.</strong> Innovation Ambassador (MoE &amp; AICTE, 2025-26)<br><strong>3.</strong> Network Security Engineer &amp; Endpoint Analyst (Skill India / NASSCOM)<br><strong>4.</strong> Digital Forensics &amp; Ethical Hacking (ICC / EC-Council)</p>',
   projects: '<p class="term-res">1. e-Nyayalaya (SIH 2026 Flagship)<br>2. Maa Gayatri Bal Vidya Mandir (Live Client Portal)<br>3. Website Vulnerability Scanner (Python)<br>4. SehatSaathi (SIH AI Healthcare)<br>5. RudraX (AI Voice Assistant)</p>',
-  contact: '<p class="term-res">Email: narendrakumarvk2017@gmail.com<br>LinkedIn: linkedin.com/in/narendra-kumar-083ba8314<br>GitHub: github.com/TheGhostHacker-Ai</p>',
+  contact: '<p class="term-res">Email: narendrakumarvk2026@gmail.com<br>LinkedIn: linkedin.com/in/narendra-kumar-083ba8314<br>GitHub: github.com/TheGhostHacker-Ai</p>',
   help: '<p class="term-res">Available commands: <span class="term-accent">gsa</span>, <span class="term-accent">whoami</span>, <span class="term-accent">flagship</span>, <span class="term-accent">skills</span>, <span class="term-accent">certs</span>, <span class="term-accent">projects</span>, <span class="term-accent">contact</span>, <span class="term-accent">clear</span></p>'
 };
 
@@ -395,7 +395,7 @@ document.querySelectorAll('.copy-email-btn').forEach((btn) => {
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
-    const email = btn.getAttribute('data-copy') || 'narendrakumarvk2017@gmail.com';
+    const email = btn.getAttribute('data-copy') || 'narendrakumarvk2026@gmail.com';
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(email).then(() => {
         showToast(`✓ Copied ${email} to clipboard!`);
